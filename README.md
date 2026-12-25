@@ -1,62 +1,47 @@
 # PawCursor 🐾
 
-把小猫带到 Windows 桌面。小猫跟着鼠标跑，点击时抬起爪子拍在光标上，拖动时抱住毛线球。停下来一会儿，它就坐下打盹。
+Bring a little cat to your Windows desktop.  
+It follows your mouse, raises a paw and swats when you click, hugs a yarn ball while dragging, and naps when you stop.
 
-**[下载 Windows x64 原版动画包](https://github.com/miniongk/PawCursor/releases/latest/download/PawCursor-win-x64.zip)** · [纯 C# 独立版](https://github.com/miniongk/PawCursor/releases/latest/download/PawCursor-independent-win-x64.zip) · [所有版本](https://github.com/miniongk/PawCursor/releases) · [MIT 许可](LICENSE)
+**Download Windows x64 (original animation pack)** · [Pure C# independent version](https://github.com/miniongk/PawCursor/releases/latest/download/PawCursor-independent-win-x64.zip) · [All releases](https://github.com/miniongk/PawCursor/releases) · [MIT License](LICENSE)
 
-![模拟鼠标轨迹下的实际动画，黑猫追赶、拍击、抱毛线球和打盹](docs/actions.gif)
+## Getting started
 
-![黑猫、橘猫、额头有灰色爱心的白猫、三花、银虎斑美短和狸花](docs/coats.png)
+Supports Windows 10 / 11 x64. Requires .NET Framework 4.8.  
+Quit any previous version from the tray, fully extract the zip, then double-click `PawCursor.exe`. Both versions run completely offline and need no admin rights.
 
-## 开始使用
+- **Original animation pack** – uses Cat Cursor’s animations and motion controller. Keep the two DLLs next to the exe. Requires the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The program never contacts the original website.
+- **Independent version** – pure C# rendering, no WebView2 needed. Motion and appearance are slightly different.
 
-支持 Windows 10 / 11 x64，需要 .NET Framework 4.8。先从托盘退出旧版，完整解压下载包，再双击 `PawCursor.exe`。两个版本均可离线运行，无需管理员权限。
+Right-click the cat icon in the notification area to change coat, size and volume.  
+In **Action Preview** choose **Demo all three paw swats** to see left / right / both-paw animations.  
+Double-click the tray icon (or run the program again) to exit. If you don’t see the icon, expand the hidden icons area of the taskbar.
 
-- **原版动画包**使用 Cat Cursor 的动画和动作控制器。请保留程序旁的两个 DLL。电脑需要装有 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)，程序无需访问原站。
-- **独立版**使用 C# 单独绘制，无需 WebView2。动作和外形略有差别。
+| Action                        | Cat’s reaction                          |
+|-------------------------------|-----------------------------------------|
+| Move mouse                    | Walk or run                             |
+| Left / right / middle click   | Raise left / right / both paws and swat (sound on impact) |
+| Hold left button + drag       | Reach out and hug the yarn ball         |
+| Scroll wheel                  | Roll                                    |
+| Volume keys                   | Open mouth and meow                     |
+| Gentle / rapid side-to-side   | Happy spin / dizzy fall                 |
+| Windows busy cursor           | Loading animation above the head        |
+| Stop then move again          | Sit → lie down → sleep → wake           |
 
-右键任务栏通知区域的猫头，选择花色、大小和音量。在 **动作预览** 中选择 **依次演示三种拍击**，可以直接看左爪、右爪和双爪的动作。双击托盘图标或再次运行程序即可退出。没有看到图标时请展开任务栏的隐藏图标。
+The animation runs in a non-activating, mouse-through transparent window. The real system cursor still works normally. The yarn ball is only visual feedback and never moves files. You can disable it from the tray menu. Exclusive fullscreen, hidden cursors or custom cursor themes may affect visibility and busy-state detection.
 
-| 操作 | 小猫的反应 |
-| --- | --- |
-| 移动鼠标 | 慢走或奔跑 |
-| 按左键、右键或中键 | 左爪、右爪或双爪抬起后拍下，落爪时播放音效 |
-| 按住左键拖动 | 伸手抱毛线球，松手放开 |
-| 滚动滚轮 | 翻滚 |
-| 按音量键 | 张嘴喵叫 |
-| 左右轻晃、快速晃动 | 开心转圈、晕头跌倒 |
-| Windows 显示忙碌指针 | 头顶有加载动画 |
-| 停下再移动 | 坐下、趴下、入睡、醒来 |
+## Sound & privacy
 
-动画在一个不抢焦点、鼠标可穿透的小窗口里播放。系统箭头仍可正常点击。毛线球是拖动时的视觉反馈，不会移动文件。托盘菜单可关闭毛线球。独占全屏、隐藏鼠标或使用自定义光标的应用可能影响显示和忙碌检测。
+Default volume is 35 % (can be muted). The program only reacts to mouse, volume keys and cursor state. Everything is processed locally — no tracking, no file content reading, no network requests from the animation, no changes to your mouse scheme or startup items.
 
-## 音效与隐私
+Preferences are saved in `%LOCALAPPDATA%\PawCursor\options.txt`. The original animation pack also creates a local WebView2 user-data folder in the same place.
 
-默认音量为 35%，可以单独静音。程序只响应鼠标、音量键与指针状态，所有画面和声音都在本机处理。它不记录轨迹，不读文件内容，动画不发起网络请求，不修改鼠标方案或开机启动项。
+## Building & testing locally
 
-偏好保存在 `%LOCALAPPDATA%\PawCursor\options.txt`。原版动画包也会在同一目录下生成 WebView2 的本地配置目录。
+Use 64-bit Windows PowerShell or PowerShell 7 in the repo root. The build uses the system .NET Framework C# compiler.
 
-## 本地构建和测试
-
-使用 64 位 Windows PowerShell 或 PowerShell 7，在仓库目录里运行以下命令。编译用的是系统自带的 .NET Framework C# 编译器。
-
-首次构建原版动画包前，从 NuGet 下载 [Microsoft.Web.WebView2 1.0.4402.50](https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4402.50/microsoft.web.webview2.1.0.4402.50.nupkg)，将下载的文件放在仓库的上一级目录。脚本会校验 SHA-256 并缓存到 `obj`，以后可以省略 `-SdkPackage`。
+For the original animation pack, first download the WebView2 NuGet package (see original README for the exact link and SHA check), then:
 
 ```powershell
 .\build.ps1 -Test -SdkPackage ..\microsoft.web.webview2.1.0.4402.50.nupkg
 .\bin\PawCursor.exe
-```
-
-独立版可以直接编译，输出在单独的目录。
-
-```powershell
-.\build.ps1 -Independent -Test
-.\bin\independent\PawCursor.exe
-```
-
-测试使用模拟输入，在隐藏窗口中渲染 656 帧，检查 16 个动作、6 种花色、三种拍击的落爪时刻、拖动毛线球、延迟喵叫和 11 个音效事件。原版动画包会让 WebView2 模拟断网，任何渲染资源请求都会触发测试失败。测试不向扬声器播放声音。将环境变量 `PAWCURSOR_TEST_FRAMES` 指向已有的空目录即可导出 PNG。
-
-## 代码与署名
-
-- MinionGk 维护 Windows 移植。[Renderer.cs](src/original/Renderer.cs) 在本地 WebView2 中运行内嵌动画。[Bridge.js](src/original/Bridge.js) 接入桌面输入，并增加灰心白猫、三花、美短和狸花。
-- [Desktop.cs](src/Desktop.cs) 管理透明窗口、托盘和回放测试。[Effects.cs](src/Effects.cs) 播放经剪辑和音量调整的 OpenAI Sound 音效。[独立版](src/independent) 保留纯 C# 动画实现。
